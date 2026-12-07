@@ -1,0 +1,49 @@
+class Solution {
+    /**
+     * @param {number} n
+     * @param {number[][]} edges
+     * @returns {boolean}
+     */
+    validTree(n, edges) {
+
+        const graph = Array.from(
+            { length: n },
+            () => []
+        );
+
+        for (let [a, b] of edges) {
+            graph[a].push(b);
+            graph[b].push(a);
+        }
+
+        const visited = new Set();
+
+        function dfs(node, parent) {
+
+            if (visited.has(node)) {
+                return false;
+            }
+
+            visited.add(node);
+
+            for (let neighbor of graph[node]) {
+
+                if (neighbor === parent) {
+                    continue;
+                }
+
+                if (!dfs(neighbor, node)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        if (!dfs(0, -1)) {
+            return false;
+        }
+
+        return visited.size === n;
+    }
+}
